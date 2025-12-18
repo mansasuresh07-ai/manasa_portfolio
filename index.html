@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Portfolio</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            inter: ['Inter', 'sans-serif'],
+                        },
+                        colors: {
+                            'brand-navy': '#0A192F',
+                            'brand-light-navy': '#112240',
+                            'brand-lightest-navy': '#233554',
+                            'brand-slate': '#8892B0',
+                            'brand-light-slate': '#A8B2D1',
+                            'brand-lightest-slate': '#CCD6F6',
+                            'brand-teal': '#64FFDA',
+                        },
+                        animation: {
+                            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        },
+                        keyframes: {
+                            fadeInUp: {
+                                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                                '100%': { opacity: '1', transform: 'translateY(0)' },
+                            },
+                        },
+                    }
+                }
+            }
+        </script>
+        <style>
+            ::-webkit-scrollbar { display: none; }
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: #0A192F;
+                color: #8892B0;
+            }
+            .glass-effect {
+                background: rgba(17, 34, 64, 0.6);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(35, 53, 84, 0.3);
+            }
+            .section-title {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                font-size: 1.75rem;
+                font-weight: 600;
+                color: #CCD6F6;
+            }
+            .section-title::after {
+                content: '';
+                display: block;
+                position: relative;
+                top: 2px;
+                width: 300px;
+                height: 1px;
+                background-color: #233554;
+            }
+            .tech-tag {
+                background-color: rgba(100, 255, 218, 0.1);
+                color: #64FFDA;
+                padding: 0.25rem 0.75rem;
+                border-radius: 9999px;
+                font-size: 0.75rem;
+                font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+            }
+        </style>
+    </head>
+    <body class="antialiased">
+        <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-effect">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-brand-teal">MR</a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-brand-light-slate hover:text-brand-teal transition-colors duration-300"><span class="text-brand-teal">01.</span> About</a>
+                    <a href="#experience" class="text-brand-light-slate hover:text-brand-teal transition-colors duration-300"><span class="text-brand-teal">02.</span> Experience</a>
+                    <a href="#projects" class="text-brand-light-slate hover:text-brand-teal transition-colors duration-300"><span class="text-brand-teal">03.</span> Work</a>
+                    <a href="#contact" class="text-brand-light-slate hover:text-brand-teal transition-colors duration-300"><span class="text-brand-teal">04.</span> Contact</a>
+                    <a href="#" class="px-4 py-2 border border-brand-teal text-brand-teal rounded-md hover:bg-brand-teal/10 transition-colors duration-300">Resume</a>
+                </div>
+                <button class="md:hidden text-brand-teal">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </nav>
+        </header>
+
+        <main class="container mx-auto px-6 lg:px-20 xl:px-40">
+
+            <!-- Hero Section -->
+            <section id="hero-section" class="h-[800px] flex flex-col justify-center opacity-0 animate-fade-in-up">
+                <div class="max-w-4xl">
+                    <p class="text-brand-teal text-lg mb-4" style="animation-delay: 100ms;">Hi, my name is</p>
+                    <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold text-brand-lightest-slate mb-2" style="animation-delay: 200ms;">Monika Ravi.</h1>
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold text-brand-slate mb-8" style="animation-delay: 300ms;">I build things for the cloud.</h2>
+                    <p class="max-w-xl text-brand-slate leading-relaxed mb-12" style="animation-delay: 400ms;">
+                        I'm a passionate <span class="text-brand-teal">AWS Builder</span> and cloud engineer based at <span class="text-brand-teal">Applogika</span>, specializing in designing and building highly scalable, resilient, and cost-effective cloud solutions. My focus is on leveraging the full power of AWS to turn complex problems into elegant, automated systems.
+                    </p>
+                    <a href="#projects" class="px-8 py-4 border border-brand-teal text-brand-teal rounded-md text-lg hover:bg-brand-teal/10 transition-colors duration-300" style="animation-delay: 500ms;">
+                        Check out my projects!
+                    </a>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about-section" class="py-24 opacity-0 animate-fade-in-up" style="animation-delay: 600ms;">
+                 <h2 class="section-title mb-12"><span class="text-brand-teal text-2xl font-normal">01.</span> About Me</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-5 gap-12 items-center">
+                    <div class="md:col-span-3 text-brand-slate space-y-4 leading-relaxed">
+                        <p>Hello! I'm Monika, a cloud enthusiast with a deep-seated passion for architecting solutions on Amazon Web Services. My journey into the cloud began with a fascination for distributed systems and has evolved into a career where I get to build robust infrastructure for a living.</p>
+                        <p>At <span class="text-brand-teal">Applogika</span>, I work with a talented team to deliver cutting-edge cloud-native applications. I thrive on challenges, whether it's optimizing a serverless workflow, securing a multi-account environment, or automating infrastructure deployment with code.</p>
+                        <p>Here are a few technologies I've been working with recently:</p>
+                        <ul class="grid grid-cols-2 gap-2 mt-4">
+                            <li class="flex items-center"><i class="fa-solid fa-caret-right text-brand-teal mr-2"></i> AWS Lambda & Serverless</li>
+                            <li class="flex items-center"><i class="fa-solid fa-caret-right text-brand-teal mr-2"></i> Terraform & IaC</li>
+                            <li class="flex items-center"><i class="fa-solid fa-caret-right text-brand-teal mr-2"></i> Docker & Kubernetes (EKS)</li>
+                            <li class="flex items-center"><i class="fa-solid fa-caret-right text-brand-teal mr-2"></i> Python (Boto3)</li>
+                            <li class="flex items-center"><i class="fa-solid fa-caret-right text-brand-teal mr-2"></i> CI/CD with AWS CodePipeline</li>
+                            <li class="flex items-center"><i class="fa-solid fa-caret-right text-brand-teal mr-2"></i> Amazon DynamoDB & RDS</li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-2 relative group">
+                        <div class="w-full h-auto rounded-lg overflow-hidden z-10 relative">
+                            <img class="w-full h-auto object-cover grayscale group-hover:grayscale-0 transition-all duration-300" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/ee916be893-555cdb2aa3226f25859d.png" alt="professional headshot of an Indian woman, Monika Ravi, AWS Builder, against a modern office background, minimalist style" />
+                        </div>
+                        <div class="absolute top-4 left-4 w-full h-full border-2 border-brand-teal rounded-lg transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                    </div>
+                 </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience-section" class="py-24 opacity-0 animate-fade-in-up" style="animation-delay: 700ms;">
+                <h2 class="section-title mb-12"><span class="text-brand-teal text-2xl font-normal">02.</span> Where I've Worked</h2>
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex">
+                        <div class="w-1/4 border-l-2 border-brand-lightest-navy">
+                            <button class="w-full text-left p-4 text-brand-teal bg-brand-lightest-navy border-l-2 border-brand-teal">Applogika</button>
+                            <button class="w-full text-left p-4 text-brand-slate hover:bg-brand-lightest-navy hover:text-brand-teal transition-colors">Cloud Startup</button>
+                            <button class="w-full text-left p-4 text-brand-slate hover:bg-brand-lightest-navy hover:text-brand-teal transition-colors">Tech Corp</button>
+                        </div>
+                        <div class="w-3/4 p-4">
+                            <h3 class="text-xl font-medium text-brand-lightest-slate">AWS Builder <span class="text-brand-teal">@ Applogika</span></h3>
+                            <p class="text-sm text-brand-slate mb-6">May 2021 - Present</p>
+                            <ul class="space-y-3 text-brand-slate">
+                                <li class="flex items-start"><i class="fa-solid fa-caret-right text-brand-teal mr-3 mt-1"></i><span>Design and deploy scalable, serverless applications using AWS Lambda, API Gateway, and DynamoDB, reducing operational costs by 40%.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-caret-right text-brand-teal mr-3 mt-1"></i><span>Automate infrastructure provisioning and management using Terraform, ensuring consistent and repeatable environments across development, staging, and production.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-caret-right text-brand-teal mr-3 mt-1"></i><span>Implement robust CI/CD pipelines with AWS CodePipeline and CodeBuild, decreasing deployment times by over 75%.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects-section" class="py-24 opacity-0 animate-fade-in-up" style="animation-delay: 800ms;">
+                <h2 class="section-title mb-12"><span class="text-brand-teal text-2xl font-normal">03.</span> Some Things I've Built</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Project Card 1 -->
+                    <div id="project-card-1" class="glass-effect rounded-lg p-6 flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <i class="fa-regular fa-folder-open text-3xl text-brand-teal"></i>
+                                <div class="space-x-2">
+                                    <a href="#" class="text-brand-light-slate hover:text-brand-teal"><i class="fa-brands fa-github"></i></a>
+                                    <a href="#" class="text-brand-light-slate hover:text-brand-teal"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-lightest-slate mb-2">Serverless Image Processor</h3>
+                            <p class="text-brand-slate text-sm mb-4">An automated pipeline that resizes images uploaded to an S3 bucket using AWS Lambda and stores metadata in DynamoDB.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="tech-tag">AWS S3</span>
+                            <span class="tech-tag">AWS Lambda</span>
+                            <span class="tech-tag">DynamoDB</span>
+                            <span class="tech-tag">Python</span>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div id="project-card-2" class="glass-effect rounded-lg p-6 flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <i class="fa-regular fa-folder-open text-3xl text-brand-teal"></i>
+                                <div class="space-x-2">
+                                    <a href="#" class="text-brand-light-slate hover:text-brand-teal"><i class="fa-brands fa-github"></i></a>
+                                    <a href="#" class="text-brand-light-slate hover:text-brand-teal"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-lightest-slate mb-2">Terraform Modular VPC</h3>
+                            <p class="text-brand-slate text-sm mb-4">A reusable Terraform module for creating a best-practice AWS VPC with public/private subnets, NAT Gateways, and security groups.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                           <span class="tech-tag">Terraform</span>
+                           <span class="tech-tag">AWS VPC</span>
+                           <span class="tech-tag">IaC</span>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div id="project-card-3" class="glass-effect rounded-lg p-6 flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <i class="fa-regular fa-folder-open text-3xl text-brand-teal"></i>
+                                <div class="space-x-2">
+                                    <a href="#" class="text-brand-light-slate hover:text-brand-teal"><i class="fa-brands fa-github"></i></a>
+                                    <a href="#" class="text-brand-light-slate hover:text-brand-teal"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-lightest-slate mb-2">Cloud Monitoring Dashboard</h3>
+                            <p class="text-brand-slate text-sm mb-4">A centralized dashboard using CloudWatch to monitor application health, performance metrics, and trigger alarms for critical events.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="tech-tag">AWS CloudWatch</span>
+                            <span class="tech-tag">SNS</span>
+                            <span class="tech-tag">Monitoring</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact-section" class="py-24 text-center max-w-2xl mx-auto opacity-0 animate-fade-in-up" style="animation-delay: 900ms;">
+                <h2 class="text-brand-teal text-lg mb-2"><span class="font-normal">04.</span> What's Next?</h2>
+                <h3 class="text-5xl font-bold text-brand-lightest-slate mb-4">Get In Touch</h3>
+                <p class="text-brand-slate mb-12">I'm always open to discussing new projects, creative ideas, or opportunities to be part of an ambitious vision. Whether you have a question or just want to say hi, my inbox is always open!</p>
+                <a href="mailto:monika.ravi@example.com" class="px-8 py-4 border border-brand-teal text-brand-teal rounded-md text-lg hover:bg-brand-teal/10 transition-colors duration-300">
+                    Say Hello
+                </a>
+            </section>
+        </main>
+        
+        <footer id="footer" class="py-6 text-center text-brand-slate text-sm">
+            <div class="flex justify-center space-x-6 mb-4 md:hidden">
+                <a href="#" class="text-brand-light-slate hover:text-brand-teal text-xl transition-colors duration-300"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="text-brand-light-slate hover:text-brand-teal text-xl transition-colors duration-300"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="text-brand-light-slate hover:text-brand-teal text-xl transition-colors duration-300"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+            <p>Designed & Built by Monika Ravi</p>
+            <p>Inspired by modern web design trends.</p>
+        </footer>
+
+        <!-- Side Social Links -->
+        <div class="hidden md:flex fixed bottom-0 left-10 flex-col items-center space-y-6">
+            <a href="#" class="text-brand-light-slate hover:text-brand-teal text-xl transition-colors duration-300 hover:-translate-y-1"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="text-brand-light-slate hover:text-brand-teal text-xl transition-colors duration-300 hover:-translate-y-1"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="text-brand-light-slate hover:text-brand-teal text-xl transition-colors duration-300 hover:-translate-y-1"><i class="fa-brands fa-twitter"></i></a>
+            <div class="h-24 w-px bg-brand-slate"></div>
+        </div>
+
+        <!-- Side Email Link -->
+        <div class="hidden md:flex fixed bottom-0 right-10 flex-col items-center space-y-20">
+            <a href="mailto:monika.ravi@example.com" class="text-brand-light-slate hover:text-brand-teal text-sm tracking-widest" style="writing-mode: vertical-rl;">monika.ravi@example.com</a>
+            <div class="h-24 w-px bg-brand-slate"></div>
+        </div>
+    </body>
+    </html>
